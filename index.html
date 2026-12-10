@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's in my bag — Dorien</title>
+<meta name="claude:search" content="A blue and white portfolio site called What's in my bag: a big white title on a blue screen with an arrow leads to a shelf of editions, each its own small interactive page about the contents of a handbag. Visitors browse the editions like books on a shelf and open one to play with it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,300;100,400;100,800;125,900&display=swap" rel="stylesheet">
+<style>
+  /* ========== HOME: WHAT'S IN MY BAG → ========== */
+  :root{ --blue:#0000EE; --white:#ffffff; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;overflow:hidden;background:var(--blue);overscroll-behavior:none}
+  body{font-family:"Archivo",Helvetica,Arial,sans-serif;color:var(--white)}
+  .home{position:fixed;inset:0;display:block;color:inherit;text-decoration:none;cursor:pointer;
+    padding:var(--padT,4.6vh) var(--padR,4vw) 0 var(--padL,1.3vw)}
+  .title{
+    font-weight:800;font-stretch:100%;text-transform:uppercase;
+    font-size:var(--fs,20vw);line-height:.855;letter-spacing:-.012em;
+    white-space:nowrap;
+  }
+  .title .ln{display:flex;align-items:center;gap:0}
+  .title .ln + .ln{margin-top:var(--lg,0)}
+  .title .in{padding-left:.07em}
+  /* de pijl heeft vaste verhoudingen (zoals in het ontwerp) en schaalt mee met de letters */
+  .arrow{flex:none;display:block;width:1.47em;margin-left:auto;margin-right:.04em;transform:translateY(.05em)}
+  .arrow svg{display:block;width:100%;height:auto}
+  .arrow-row{display:none}
+  /* rechtop (gsm): de pijl krijgt een eigen regel */
+  body.tall .ln .arrow{display:none}
+  body.tall .arrow-row{display:flex;margin-top:.3em}
+  
+  /* blauwe cursor op de hele site (wit randje, zodat hij ook op blauw te zien is) */
+  html, body{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2226%22%20height%3D%2230%22%20viewBox%3D%220%200%2026%2030%22%3E%3Cpath%20d%3D%22M3%202%20L3%2023%20L8.6%2017.6%20L12.6%2026.4%20L16.4%2024.7%20L12.5%2016.1%20L20.3%2016.1%20Z%22%20fill%3D%22%230000EE%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 3 2, auto}
+  a, button, label, .home, .rw, .sbag, .sbag.held, #e4, .arrow, .back{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2226%22%20height%3D%2230%22%20viewBox%3D%220%200%2026%2030%22%3E%3Cpath%20d%3D%22M3%202%20L3%2023%20L8.6%2017.6%20L12.6%2026.4%20L16.4%2024.7%20L12.5%2016.1%20L20.3%2016.1%20Z%22%20fill%3D%22%230000EE%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%221.6%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E") 3 2, pointer!important}
+  body.start .content, body.start .content *{cursor:none!important}
+  body.dark .fl, body.dark .fl *{cursor:none!important}
+  .title{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+  @keyframes rise{from{opacity:0;transform:translateY(4vh)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion: reduce){ .title{animation:none} }
+</style>
+</head>
+<body>
+  <a class="home" id="homeLink" href="edities.html" aria-label="What's in my bag — naar de edities">
+    <div class="title" id="title">
+      <div class="ln"><span class="tx">WHAT’S</span></div>
+      <div class="ln in"><span class="tx">IN MY</span></div>
+      <div class="ln in"><span class="tx">BAG</span><span class="arrow" aria-hidden="true"><svg viewBox="0 0 847 312" aria-hidden="true"><rect x="0" y="134" width="700" height="45" fill="currentColor"/><path fill="currentColor" d="M602,0 L638,0 C694,62 762,124 847,147 L847,165 C765,190 697,252 636,312 L602,312 C632,250 666,197 702,158 C664,118 629,62 602,0 Z"/></svg></span></div>
+      <div class="arrow-row" aria-hidden="true"><span class="arrow"><svg viewBox="0 0 847 312" aria-hidden="true"><rect x="0" y="134" width="700" height="45" fill="currentColor"/><path fill="currentColor" d="M602,0 L638,0 C694,62 762,124 847,147 L847,165 C765,190 697,252 636,312 L602,312 C632,250 666,197 702,158 C664,118 629,62 602,0 Z"/></svg></span></div>
+    </div>
+  </a>
+<script>
+/* De titel vult het scherm: WHAT'S loopt van rand tot rand, de pijl loopt van BAG tot de rechterrand. */
+const title = document.getElementById('title');
+const first = title.querySelector('.ln');
+function fit(){
+  const W = innerWidth, H = innerHeight;
+  document.body.classList.toggle('tall', H > W * 1.05);
+  const padL = W * 0.013, padR = W * 0.045, padT = H * 0.046;
+  const root = document.documentElement.style;
+  root.setProperty('--padL', padL + 'px'); root.setProperty('--padR', padR + 'px'); root.setProperty('--padT', padT + 'px');
+  title.style.setProperty('--lg', '0px');
+  const word = title.querySelector('.tx');                       // WHAT'S: de breedste regel
+  let lo = 10, hi = 3000;
+  for(let k = 0; k < 26; k++){
+    const mid = (lo + hi) / 2;
+    title.style.setProperty('--fs', mid + 'px');
+    const ok = word.getBoundingClientRect().width <= W - padL - padR && title.getBoundingClientRect().height <= H - padT * 2;
+    ok ? lo = mid : hi = mid;
+  }
+  title.style.setProperty('--fs', lo + 'px');
+  // ruimte over in de hoogte: gelijk verdelen tussen de regels (zoals in het ontwerp)
+  const spare = H - padT * 2 - title.getBoundingClientRect().height;
+  const gaps = document.body.classList.contains('tall') ? 3 : 2;
+  title.style.setProperty('--lg', Math.max(0, Math.min(spare / gaps, lo * 0.14)) + 'px');
+}
+fit();
+addEventListener('resize', fit);
+if(document.fonts) document.fonts.ready.then(fit);
+addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === 'ArrowRight') location.href = 'edities.html'; });
+</script>
+</body>
+</html>
